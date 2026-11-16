@@ -27,27 +27,27 @@
       <section id="info">
         <h1>Andy</h1>
         <img src="images/profile-main.jpg" alt="A man playing a face melting solo" id="profile-pic">
-        <form action="post" class="profile-form">
-          <label for="instruments" class="profile-label">Instruments you play</label>
-          <input type="text" id="instruments" class="profile-input">
+        <div id="questions">
+          <form action="post" class="profile-form">
+            <label for="instruments" class="profile-label">Instruments you play</label>
+            <input type="text" id="instruments" class="profile-input">
 
-          <label for="skill-level" class="profile-label">What is your Skill level?</label>
-          <input type="text" id="skill-level" class="profile-input">
+            <label for="skill-level" class="profile-label">What is your Skill level?</label>
+            <input type="text" id="skill-level" class="profile-input">
 
-          <label for="inspiration" class="profile-label">Who is your inspiration?</label>
-          <input type="text" id="inspiration" class="profile-input">
+            <label for="inspiration" class="profile-label">Who is your inspiration?</label>
+            <input type="text" id="inspiration" class="profile-input">
 
-          <label for="fav-guitar" class="profile-label">Favorite Guitar</label>
-          <input type="text" id="fav-guitar" class="profile-input">
-        </form>
-
+            <label for="fav-guitar" class="profile-label">Favorite Guitar</label>
+            <input type="text" id="fav-guitar" class="profile-input">
+          </form>
+        </div>
         <form action="post" id="info-bio" class="profile-form">
           <label for="bio" class="profile-label">Bio</label>
           <input type="text" id="bio" class="profile-input">
         </form>
 
-        <div class="distance">
-          <!-- <img src="images/map.jpg" alt="Map."> -->
+        <div id="distance">
           <div id="map-filler">
             <form action="post" id="distance-slider" class="profile-form">
               <label for="diameter" class="profile-label">Create diameter</label>
@@ -59,9 +59,10 @@
             <input type="text" id="location" class="profile-input">
           </form>
         </div>
-
-        <section id="friends">
-          <h2>Friends List</h2>
+      </section>
+      <section id="friends">
+        <h2>Friends List</h2>
+        <div class="jam-cards">
           <div class="jam-card">
             <h2>Geddy</h2>
             <p>I can add bass lines to any song.</p>
@@ -71,7 +72,6 @@
               <button>Join Jam</button>
             </div>
           </div>
-
           <div class="jam-card">
             <h2>Neal</h2>
             <p>I am simply the greatest drummer to ever walk this Earth</p>
@@ -81,7 +81,6 @@
               <button>Join Jam</button>
             </div>
           </div>
-
           <div class="jam-card">
             <h2>Robert</h2>
             <p>Some people say I am the original Greta Van Fleet.</p>
@@ -91,7 +90,6 @@
               <button>Join Jam</button>
             </div>
           </div>
-
           <div class="jam-card">
             <h2>Elton</h2>
             <p>Who wants to crocodile rock with me?</p>
@@ -101,7 +99,6 @@
               <button>Join Jam</button>
             </div>
           </div>
-
           <div class="jam-card">
             <h2>Mitch</h2>
             <p>I kept Jimi in time for years</p>
@@ -111,7 +108,6 @@
               <button>Join Jam</button>
             </div>
           </div>
-
           <div class="jam-card">
             <h2>Jimi</h2>
             <p>I may count frets, but I can Jam</p>
@@ -121,48 +117,48 @@
               <button>Join Jam</button>
             </div>
           </div>
-        </section>
+        </div>
       </section>
-
       <section id="my-music">
         <h2>My Music</h2>
         <div id="music-wrapper">
-        <div class="my-song">
-          <button><img src="images/play-button.svg" alt="Triangular play button."></button>
-          <p>Amber Waves</p>
-        </div>
+          <div class="my-song">
+            <button><img src="images/play-button.svg" alt="Triangular play button."></button>
+            <p>Amber Waves</p>
+          </div>
 
-        <div class="my-song">
-          <button><img src="images/play-button.svg" alt="Triangular play button."></button>
-          <p>Tomorrow Home</p>
-        </div>
+          <div class="my-song">
+            <button><img src="images/play-button.svg" alt="Triangular play button."></button>
+            <p>Tomorrow Home</p>
+          </div>
 
-        <div class="my-song">
-          <button><img src="images/play-button.svg" alt="Triangular play button."></button>
-          <p>Give me a 100</p>
-        </div>
+          <div class="my-song">
+            <button><img src="images/play-button.svg" alt="Triangular play button."></button>
+            <p>Give me a 100</p>
+          </div>
 
-        <div class="my-song">
-          <button><img src="images/play-button.svg" alt="Triangular play button."></button>
-          <p>When is break</p>
-        </div>
+          <div class="my-song">
+            <button><img src="images/play-button.svg" alt="Triangular play button."></button>
+            <p>When is break</p>
+          </div>
 
-        <div class="my-song">
-          <button><img src="images/play-button.svg" alt="Triangular play button."></button>
-          <p>I hate my job</p>
-        </div>
+          <div class="my-song">
+            <button><img src="images/play-button.svg" alt="Triangular play button."></button>
+            <p>I hate my job</p>
+          </div>
 
-        <div class="my-song">
-          <button><img src="images/play-button.svg" alt="Triangular play button."></button>
-          <p>I have no time</p>
-        </div>
+          <div class="my-song">
+            <button><img src="images/play-button.svg" alt="Triangular play button."></button>
+            <p>I have no time</p>
+          </div>
 
-        <div class="my-song">
-          <button><img src="images/play-button.svg" alt="Triangular play button."></button>
-          <p>Forever</p>
+          <div class="my-song">
+            <button><img src="images/play-button.svg" alt="Triangular play button."></button>
+            <p>Forever</p>
+          </div>
+           <button id="upload"><img src="images/sisteenth-note.svg" alt=""><span>Upload Song</span></button>
         </div>
-    </div>
-    </section>
+      </section>
     </div>
   </body>
 
