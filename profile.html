@@ -27,7 +27,11 @@
       <div class="wrapper">
         <section id="info">
           <h1>Andy</h1>
-          <img src="images/profile-main.jpg" alt="A man playing a face melting solo" id="profile-pic">
+          <!-- <img src="images/profile-main-320.jpg" alt="A man playing a face melting solo" id="profile-pic"> -->
+          <img id="profile-pic" src="images/profile-main-120.jpg" alt="A man playing a face melting solo" srcset="images/profile-main-120.jpg 120w,
+                                   images/profile-main-220.jpg 220w,
+                                   images/profile-main-320.jpg 320w,
+                                   images/profile-main-640.jpg 640w" sizes="(min-width: 1024px) 320px, 80vw">
           <div id="questions">
             <form action="post" class="profile-form">
               <label for="instruments" class="profile-label">Instruments you play</label>
@@ -48,7 +52,7 @@
             <textarea id="bio" class="profile-input" rows="6"></textarea>
           </form>
 
-          <div id="distance">
+          <!-- <div id="distance">
             <div id="map-filler">
               <form action="post" id="distance-slider" class="profile-form">
                 <label for="diameter" class="profile-label">Create diameter</label>
@@ -59,8 +63,30 @@
               <label for="location" class="profile-label">Location</label>
               <input type="text" id="location" class="profile-input">
             </form>
-          </div>
+          </div> -->
         </section>
+        <div id="distance">
+          <h2>Create a Jam</h2>
+          <div id="map-filler">
+            <form action="post" id="distance-slider" class="profile-form">
+              <label for="diameter" class="profile-label">Create diameter</label>
+              <input type="range" id="diameter">
+            </form>
+          </div>
+          <form action="post" id="location-form" class="profile-form">
+            <label for="location" class="profile-label">Location</label>
+            <input type="text" id="location" class="profile-input">
+          </form>
+          <details>
+            <summary>Filters</summary>
+            <ol>
+              <li class="step-link"><a>Instrument</a></li>
+              <li class="step-link"><a>Skill Level</a></li>
+              <li class="step-link"><a>Gear</a></li>
+              <li class="step-link"><a>Music</a></li>
+            </ol>
+          </details>
+        </div>
         <section id="friends">
           <h2>Friends List</h2>
           <div class="jam-cards">

@@ -27,11 +27,10 @@
     <main>
       <section class="hero">
         <h1>Jam Hub</h1>
-       <img src="images/hero-400.jpg" alt="Image of arms holding instruments above their heads." srcset="images/hero-400.jpg 400w,
+        <img src="images/hero-400.jpg" alt="Image of arms holding instruments above their heads." srcset="images/hero-400.jpg 400w,
                                    images/hero-800.jpg 800w,
                                    images/hero-1200.jpg 1200w,
-                                   images/hero-2400.jpg 2400w" 
-                            sizes="100vw">
+                                   images/hero-2400.jpg 2400w" sizes="100vw">
         <a href="jams.html" class="btn-big">Find Jams</a>
       </section>
 
@@ -39,16 +38,29 @@
         <article id="card-1">
           <h2>How Do I Jam?</h2>
           <div id="list-wrapper">
-            <ol>
-              <li>1. Select Find Jams to start</li>
-              <li>2. Fill out Personal info</li>
-              <li>3. Edit location</li>
-              <li>4. Send jam request</li>
-              <li>5. Jam!</li>
-            </ol>
+            <details>
+              <summary>Join a Jam</summary>
+              <ol>
+                <li>1. Select Find Jams to start</li>
+                <li>2. Fill out Personal info</li>
+                <li>3. Edit location</li>
+                <li>4. Send jam request</li>
+                <li class="step-link"><a href="jams.html">Find Jams</a></li>
+              </ol>
+            </details>
+            <details>
+              <summary>Create a Jam</summary>
+              <ol>
+                <li>1. Select Profile</li>
+                <li>2. Edit Location</li>
+                <li>3. Set Distance</li>
+                <li>4. Filter Jam parameters</li>
+                <li class="step-link"><a href="profile.html">Create a Jam</a></li>
+              </ol>
+            </details>
           </div>
-        </article>
 
+        </article>
         <article id="card-2">
           <div id="headphone-tutorial">
             <h2>Watch our tutorial</h2>
