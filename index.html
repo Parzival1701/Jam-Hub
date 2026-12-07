@@ -13,20 +13,25 @@
     <header>
       <a href="index.html" class="logo">Jam Hub</a>
       <nav>
-        <l id="drop-content">
-          <li><a href="index.html">Homes</a></li>
+        <ul id="drop-content">
+          <li><a href="index.html">Home</a></li>
           <li><a href="jams.html">Jams</a></li>
           <li><a href="profile.html">Profile</a></li>
-        </l>
+        </ul>
       </nav>
       <button id="hamburger">
-        <span>☰</span>
+        <img src="images/hamburger.svg" alt="Navigation Menu">
       </button>
     </header>
 
     <main>
       <section class="hero">
         <h1>Jam Hub</h1>
+       <img src="images/hero-400.jpg" alt="Image of arms holding instruments above their heads." srcset="images/hero-400.jpg 400w,
+                                   images/hero-800.jpg 800w,
+                                   images/hero-1200.jpg 1200w,
+                                   images/hero-2400.jpg 2400w" 
+                            sizes="100vw">
         <a href="jams.html" class="btn-big">Find Jams</a>
       </section>
 
@@ -34,25 +39,25 @@
         <article id="card-1">
           <h2>How Do I Jam?</h2>
           <div id="list-wrapper">
-            <ul>
+            <ol>
               <li>1. Select Find Jams to start</li>
               <li>2. Fill out Personal info</li>
               <li>3. Edit location</li>
               <li>4. Send jam request</li>
               <li>5. Jam!</li>
-            </ul>
+            </ol>
           </div>
         </article>
 
         <article id="card-2">
           <div id="headphone-tutorial">
             <h2>Watch our tutorial</h2>
-            <img src="images/Headphones.svg" alt="Headphones.">
+            <img src="images/headphones.svg" alt="Headphones.">
           </div>
-          <div id="video-thumb">
-            <p>Tutorial of Jam Jub</p>
-            <button><img src="images/play-button.svg" alt="Triangular play button."></button>
-          </div>
+          <figure id="video-thumb">
+            <button aria-label="Play Jam Hub tutorial"><img src="images/play-button.svg" alt="Triangular play button."></button>
+            <figcaption>Tutorial of Jam Hub</figcaption>
+          </figure>
         </article>
       </div>
     </main>

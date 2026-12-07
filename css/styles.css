@@ -11,8 +11,11 @@
   --color-step-background: #e3ecee;
   --color-second-accent: #2f4650;
   --color-third-accent: #000000;
-  --space-small: 16px;
+  --color-info-background: #E6EEF0;
+  --space-small: 1rem;
   --space-big: 44px;
+  --space-extra-small: 0.5rem;
+  --space-medium: 2rem;
 }
 
 /*************** Base Styles ***************/
@@ -21,6 +24,18 @@
 }
 
 html {
+  font-family: "Inter", sans-serif;
+}
+
+h1,
+h2,
+h3,
+nav a,
+.btn-big,
+footer a,
+footer p, 
+figcaption,
+.logo {
   font-family: "Space Grotesk", sans-serif;
 }
 
@@ -44,6 +59,7 @@ img {
 }
 
 header {
+  block-size: 4.5rem;
   display: flex;
   position: sticky;
   justify-content: space-between;
@@ -90,7 +106,7 @@ nav {
 #drop-content a {
   display: block;
   border-bottom: var(--color-header-footer) solid 2px;
-  padding: 1rem;
+  padding: var(--space-small);
   color: var(--color-dark-text);
   font-weight: bold;
   font-size: clamp(1.625rem, 1.581rem + 0.188vw, 1.75rem);
@@ -105,27 +121,35 @@ nav {
   padding: 0;
   color: var(--color-light-text);
   font-size: 2.5rem;
+  align-items: center;
+  display: flex;
 }
 
 .hero {
   display: flex;
   flex-direction: column;
-  gap: 2rem;
-  background-image: url(../images/hero.jpg);
-  background-position: center bottom;
-  background-size: cover;
-  background-repeat: no-repeat;
-  padding-block-start: 2rem;
+  gap: var(--space-medium);
+  padding-block-start: var(--space-medium);
   min-height: 30vh;
+  position: relative;
+}
+
+.hero img {
+  object-fit: cover;
+  object-position: center bottom;
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  z-index: -1;
 }
 
 h1 {
   margin-inline: auto;
   margin-block: 0;
   border-radius: 20px;
-  background-color: black;
+  background-color: var(--color-dark-text);
   padding-inline: clamp(1.5rem, 8vw, 4rem);
-  padding-block: 1rem;
+  padding-block: var(--space-small);
   inline-size: fit-content;
   color: var(--color-light-text);
   font-size: clamp(3rem, 2.648rem + 1.502vw, 4rem);
@@ -138,7 +162,7 @@ h1 {
   box-shadow: 0 3px 5px 1px var(--color-third-accent);
   border-radius: 40px;
   background-color: var(--color-primary-accent);
-  padding: 1rem clamp(6rem, 16vw, 12rem);
+  padding: var(--space-small) clamp(6rem, 16vw, 12rem);
   inline-size: fit-content;
   color: var(--color-dark-text);
   font-weight: bold;
@@ -202,11 +226,13 @@ h2 {
 }
 
 .jam-card-btns button {
+  font-size: 1rem;
   flex: 1;
   border-radius: 20px;
   background-color: var(--color-primary-accent);
-  padding: 0.5rem 1rem;
+  padding: var(--space-extra-small) var(--space-small);
   font-weight: bold;
+  line-height: 1.2;
 }
 
 footer {
@@ -233,20 +259,10 @@ footer {
 
 footer p {
   margin: 0;
-  padding-block-start: 0.5rem;
+  padding-block-start: var(--space-extra-small);
   color: var(--color-light-text);
   font-weight: bold;
   font-size: clamp(1rem, 0.736rem + 1.127vw, 1.75rem);
-  line-height: 1.2;
-}
-
-.my-song button img,
-#card-2 button img {
-  pointer-events: none;
-}
-
-.jam-card-btns button {
-  font-size: clamp(1rem, 0.824rem + 0.7512vw, 1.5rem);
   line-height: 1.2;
 }
 
@@ -254,15 +270,13 @@ button:active {
   background-color: var(--color-primary-accent-dark);
 }
 
-/*************** Home Page ***************/
-/* #card-wrapper {
-  max-inline-size: 90%;
-  margin-inline: auto;
-  margin-block: 0;
-  display: flex;
-  flex-direction: column;
-} */
+button,
+input,
+textarea {
+  font-family: inherit;
+}
 
+/*************** Home Page ***************/
 #index-wrapper {
   display: flex;
   flex-direction: column;
@@ -285,13 +299,16 @@ button:active {
 
 #index-wrapper h2 {
   margin: 0;
-  padding-block-end: 0.5rem;
+  padding-block-end: var(--space-extra-small);
 }
 
 #card-1 {
-  justify-items: center;
   margin-block: var(--space-small) 0;
   padding: var(--space-small);
+}
+
+#card-1 h2 {
+  text-align: center;
 }
 
 #list-wrapper {
@@ -299,7 +316,7 @@ button:active {
   inline-size: min(100%, clamp(18rem, 70vw, 48rem));
 }
 
-#card-1 ul {
+#card-1 ol {
   display: grid;
   gap: 0.4rem;
   margin: 0;
@@ -315,10 +332,8 @@ button:active {
 }
 
 #card-2 {
-  justify-items: center;
   margin-inline: 0;
   margin-block: var(--space-small);
-  padding-block-end: var(--space-small);
   padding: var(--space-small);
 }
 
@@ -327,7 +342,7 @@ button:active {
   flex-direction: row-reverse;
   justify-content: center;
   align-items: center;
-  gap: 0.5rem;
+  gap: var(--space-extra-small);
 }
 
 #headphone-tutorial img {
@@ -337,17 +352,19 @@ button:active {
 
 #video-thumb {
   display: flex;
-  flex-direction: column;
+  flex-direction: column-reverse;
   justify-content: center;
+  justify-self: center;
   align-items: center;
   gap: var(--space-small);
   border-radius: 20px;
-  background: url(../images/how-to-jam.jpg) no-repeat center / cover;
+  background: url(../images/how-to-jam-video.jpg) no-repeat center / cover;
   aspect-ratio: 16 / 9;
   inline-size: 80%;
+  margin: 0;
 }
 
-#video-thumb p {
+#video-thumb figcaption {
   margin: 0;
   border-radius: 20px;
   background-color: var(--color-third-accent);
@@ -371,9 +388,12 @@ button:active {
   position: sticky;
   gap: 0;
   inset-block-start: 0;
-  background-image: none;
   padding: 0;
   min-height: 0;
+}
+
+#jams-page img {
+ display: none;
 }
 
 #jams-page h1 {
@@ -381,7 +401,7 @@ button:active {
   margin: 0;
   border-radius: 0px;
   background-color: var(--color-second-accent);
-  padding: 1rem;
+  padding: var(--space-small);
   inline-size: 100%;
   font-size: clamp(1.5rem, 0.972rem + 2.254vw, 3rem);
   line-height: 1.2;
@@ -389,19 +409,16 @@ button:active {
 }
 
 .search-menu {
+  inset-block-start: 4.5rem;
   display: flex;
   position: sticky;
   justify-content: center;
-  gap: 1rem;
+  gap: var(--space-small);
   background-color: var(--color-second-accent);
-  padding-block-end: 0.5rem;
+  padding-block-end: var(--space-extra-small);
 }
 
 .filter-btns {
-  display: none;
-}
-
-.visually-hidden {
   display: none;
 }
 
@@ -409,7 +426,7 @@ button:active {
 #filter-drop {
   border: solid 2px var(--color-third-accent);
   border-radius: 20px;
-  padding: 1rem 2rem;
+  padding: var(--space-small) var(--space-medium);
 }
 
 #filter-drop {
@@ -423,8 +440,10 @@ button:active {
 }
 
 #profile-pic {
+  aspect-ratio: 1;
+  border-radius: 50%;
   margin-block: 0 var(--space-small);
-  border-radius: 100%;
+  object-fit: cover;
 }
 
 .profile-form {
@@ -456,7 +475,7 @@ button:active {
 #distance-slider {
   border-radius: 20px 20px 0 0;
   background-color: var(--color-primary-accent);
-  padding: 0.5rem;
+  padding: var(--space-extra-small);
 }
 
 #friends {
@@ -476,7 +495,6 @@ button:active {
   border-radius: 20px;
   background-color: var(--color-second-accent);
   padding: var(--space-small);
-  
 }
 
 .my-song {
@@ -518,14 +536,14 @@ button:active {
   justify-content: center;
   align-items: center;
   justify-self: center;
-  gap: 1rem;
+  gap: var(--space-small);
   border-radius: 40px;
   background-color: var(--color-primary-accent);
-  padding: 1rem;
+  padding: var(--space-small);
 }
 
-/*************** Header Desktop ***************/
-@media screen and (min-width: 768px) {
+/*************** Header tablet ***************/
+@media (min-width: 768px) {
   #drop-content,
   #drop-content.open {
     display: flex;
@@ -548,8 +566,8 @@ button:active {
   }
 }
 
-/*************** 1440px ***************/
-@media screen and (min-width: 1440px) {
+/*************** 1024px ***************/
+@media (min-width: 1024px) {
   .hero {
     min-height: 40vh;
   }
@@ -560,7 +578,7 @@ button:active {
   }
 
   footer p {
-    justify-content: flex-end;
+    text-align: end;
   }
 
   .wrapper {
@@ -572,10 +590,7 @@ button:active {
     flex-direction: row;
     justify-content: center;
     align-items: stretch;
-    align-items: stretch;
     gap: var(--space-big);
-    margin-block-start: var(--space-big);
-    margin-block-end: var(--space-big);
     margin-block: auto;
   }
 
@@ -599,7 +614,7 @@ button:active {
     inline-size: 100%;
   }
 
-  #card-1 ul {
+  #card-1 ol {
     flex: 1;
   }
 
@@ -623,29 +638,22 @@ button:active {
 
   /*************** Jams ***************/
   #jams-page {
-    position: static;
-    background-image: url(../images/hero.jpg);
-    padding-block-start: 2rem;
+    position: relative;
+    padding-block-start: var(--space-medium);
     min-height: 40vh;
-    /* margin-block-end: var(--space-small); */
+  }
+
+  #jams-page img {
+    display: block;
   }
 
   #jams-page h1 {
-    display: block;
     margin-inline: auto;
-    border-radius: 0px;
     border-radius: 20px;
     background-color: var(--color-third-accent);
     padding-inline: clamp(1.5rem, 8vw, 4rem);
-    padding-block: var(--space-small);
     inline-size: fit-content;
     font-size: clamp(3rem, 2.648rem + 1.502vw, 4rem);
-    line-height: 1.2;
-    text-align: center;
-  }
-
-  .filter-btns {
-    display: inline;
   }
 
   #filter-drop {
@@ -656,7 +664,7 @@ button:active {
     display: grid;
     grid-template-columns: 1fr auto;
     justify-content: flex-start;
-    margin-inline: 1rem;
+    margin-inline: var(--space-small);
     margin-block-start: var(--space-small);
     border-radius: 40px;
     padding: var(--space-small);
@@ -668,36 +676,42 @@ button:active {
 
   .filter-btns {
     display: grid;
-    grid-template-columns: repeat(6, 8rem);
-    gap: 0.5rem;
+    grid-template-columns: repeat(6, auto);
+    gap: var(--space-extra-small);
   }
 
   .filter-btns button {
     border-radius: 40px;
     background-color: var(--color-primary-accent);
-    padding: 0.5rem;
+    padding: var(--space-extra-small);
     font-size: clamp(1rem, 0.824rem + 0.7512vw, 1.5rem);
     font-family: "Inter", sans-serif;
   }
 
   .jam-cards {
     display: grid;
-    grid-template-rows: 2;
-    grid-template-columns: repeat(3, 1fr);
+    grid-auto-rows: 1fr;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: var(--space-big);
+    margin-block: var(--space-small);
+  }
+
+  .jam-card {
+    margin: 0;
   }
 
   .jam-card button {
-    padding: 1rem;
+    padding: var(--space-small);
   }
 
   /*************** Profile ***************/
   #info {
     display: grid;
-    grid-template-rows: 3;
+    grid-template-rows: repeat(3, auto);
     grid-template-columns: 1fr minmax(0, 20rem) 1fr;
     column-gap: var(--space-big);
     align-items: center;
+    reading-flow: grid-rows;
   }
 
   #info h1 {
@@ -725,7 +739,7 @@ button:active {
   }
 
   #music-wrapper {
-    grid-template-rows: 2;
+    grid-template-rows: 1fr auto;
     grid-template-columns: repeat(7, minmax(0, 1fr));
     justify-content: start;
   }
@@ -735,15 +749,14 @@ button:active {
   }
 
   #upload {
-    display: flex;
     grid-row: 2;
     grid-column: 1 / -1;
-    justify-content: center;
-    align-items: center;
-    justify-self: center;
-    gap: 1rem;
-    border-radius: 40px;
-    background-color: var(--color-primary-accent);
-    padding: 1rem 6rem;
+    padding-inline: 6rem;
+  }
+
+  #info {
+    background-color: var(--color-info-background);
+    border-radius: 0 0 20px 20px;
+    padding: var(--space-small);
   }
 }

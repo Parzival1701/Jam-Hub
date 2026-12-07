@@ -13,25 +13,29 @@
     <header>
       <a href="index.html" class="logo">Jam Hub</a>
       <nav>
-        <ol id="drop-content">
-          <li><a href="index.html">Homes</a></li>
+        <ul id="drop-content">
+          <li><a href="index.html">Home</a></li>
           <li><a href="jams.html">Jams</a></li>
           <li><a href="profile.html">Profile</a></li>
-        </ol>
+        </ul>
       </nav>
       <button id="hamburger">
-        <span>☰</span>
+        <img src="images/hamburger.svg" alt="Navigation Menu">
       </button>
     </header>
 
     <main>
       <section class="hero" id="jams-page">
         <h1>Jams</h1>
+        <img src="images/hero-400.jpg" alt="Image of arms holding instruments above their heads." srcset="images/hero-400.jpg 400w,
+                                   images/hero-800.jpg 800w,
+                                   images/hero-1200.jpg 1200w,
+                                   images/hero-2400.jpg 2400w" 
+                            sizes="100vw">
       </section>
       <section class="search-menu">
         <form action="post" class="search-input">
-          <label for="search-input" class="visually-hidden">Search...</label>
-          <input type="text" id="search-input" placeholder="Search...">
+          <input type="text" id="search-input" aria-label="Search For Jams" placeholder="Search...">
         </form>
 
         <div class="filter-btns">
@@ -99,7 +103,7 @@
           <div class="jam-card">
             <h2>Eric</h2>
             <p>I'm not very good yet and rely heavily on the blues greats that came before me.</p>
-            <img src="images/profile-gretsch-red.jpg" alt="">
+            <img src="images/profile-gretsch-red.jpg" alt="Red Gretsch Guitar">
             <div class="jam-card-btns">
               <button>Join Jam</button>
               <button>Message</button>
