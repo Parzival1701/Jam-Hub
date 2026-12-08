@@ -11,12 +11,13 @@
   --color-step-background: #e3ecee;
   --color-second-accent: #2f4650;
   --color-third-accent: #000000;
-  --color-info-background: #E6EEF0;
+  --color-info-background: #e6eef0;
   --color-dropdown-menu: #c3ccd0;
   --space-small: 1rem;
   --space-big: 44px;
   --space-extra-small: 0.5rem;
   --space-medium: 2rem;
+  --space-line-height-small: 1.2;
 }
 
 /*************** Base Styles ***************/
@@ -33,8 +34,9 @@ h2,
 h3,
 nav a,
 .btn-big,
+.btn-medium,
 footer a,
-footer p, 
+footer p,
 figcaption,
 .logo {
   font-family: "Space Grotesk", sans-serif;
@@ -45,7 +47,7 @@ body {
   flex-direction: column;
   margin: 0;
   background-color: var(--color-background);
-  min-height: 100vh;
+  min-block-size: 100vh;
   font-size: clamp(1rem, 0.824rem + 0.7512vw, 1.5rem);
   line-height: 150%;
 }
@@ -56,7 +58,7 @@ main {
 
 img {
   inline-size: 100%;
-  height: auto;
+  block-size: auto;
 }
 
 header {
@@ -74,8 +76,6 @@ header {
 
 .logo {
   flex: 1;
-  padding-inline: 0;
-  padding-block: var(--space-small);
   color: var(--color-light-text);
   font-size: clamp(1.5rem, 0.8785rem + 2.6519vw, 3rem);
   text-decoration: none;
@@ -120,8 +120,6 @@ nav {
   border: none;
   background: none;
   padding: 0;
-  color: var(--color-light-text);
-  font-size: 2.5rem;
   align-items: center;
   display: flex;
 }
@@ -131,7 +129,7 @@ nav {
   flex-direction: column;
   gap: var(--space-medium);
   padding-block-start: var(--space-medium);
-  min-height: 30vh;
+  min-block-size: 30vh;
   position: relative;
 }
 
@@ -140,7 +138,7 @@ nav {
   object-position: center bottom;
   position: absolute;
   inset: 0;
-  height: 100%;
+  block-size: 100%;
   z-index: -1;
 }
 
@@ -154,22 +152,33 @@ h1 {
   inline-size: fit-content;
   color: var(--color-light-text);
   font-size: clamp(3rem, 2.648rem + 1.502vw, 4rem);
-  line-height: 1.2;
+  line-height: var(--space-line-height-small);
 }
 
-.btn-big  {
+.btn-big,
+.btn-medium {
   margin-inline: auto;
-  margin-block: 0;
   box-shadow: 0 3px 5px 1px var(--color-third-accent);
   border-radius: 40px;
   background-color: var(--color-primary-accent);
-  padding: var(--space-small) clamp(6rem, 16vw, 12rem);
   inline-size: fit-content;
   color: var(--color-dark-text);
   font-weight: bold;
   font-size: clamp(1.25rem, 0.898rem + 1.502vw, 2.25rem);
-  line-height: 1.2;
+  line-height: var(--space-line-height-small);
   text-decoration: none;
+}
+
+.btn-big {
+  padding: var(--space-small) clamp(6rem, 16vw, 12rem);
+}
+
+.btn-medium {
+  padding: 0.75rem clamp(4.5rem, 12vw, 9rem);
+}
+
+.hero .btn-medium {
+  margin-block-end: var(--space-big);
 }
 
 .wrapper {
@@ -179,7 +188,7 @@ h1 {
 }
 
 #card-1 ol,
-#distance ol {
+#create-jam ol {
   display: grid;
   gap: 0.4rem;
   margin: 1rem;
@@ -187,7 +196,7 @@ h1 {
 }
 
 #card-1 li,
-#distance li {
+#create-jam li {
   border: solid 1px var(--color-third-accent);
   border-radius: 20px;
   background-color: var(--color-step-background);
@@ -195,8 +204,8 @@ h1 {
   list-style-type: none;
 }
 
-#card-1 li:has(a),
-#distance li:has(a) {
+#card-1 .step-link,
+#create-jam .step-link {
   padding: 0;
 }
 
@@ -204,20 +213,19 @@ summary {
   cursor: pointer;
   margin-inline: auto;
   inline-size: 100%;
-  padding: var(--space-small);
+  padding: var(--space-big);
   box-shadow: 0 3px 5px 1px var(--color-third-accent);
-  border-radius: 40px;
+  border-radius: 10px;
   background-color: var(--color-dropdown-menu);
   color: var(--color-dark-text);
   font-weight: bold;
   font-size: clamp(1.25rem, 0.898rem + 1.502vw, 2.25rem);
-  line-height: 1.2;
-  text-align: center;
+  line-height: var(--space-line-height-small);
   margin-block-end: 1rem;
 }
 
 #list-wrapper a,
-#distance a {
+#create-jam a {
   display: block;
   margin-block: 0;
   padding: 0.5rem var(--space-small);
@@ -226,7 +234,7 @@ summary {
   background-color: var(--color-primary-accent);
   color: var(--color-dark-text);
   font-weight: bold;
-  line-height: 1.2;
+  line-height: var(--space-line-height-small);
   text-align: center;
   text-decoration: none;
 }
@@ -234,7 +242,7 @@ summary {
 h2 {
   font-weight: bold;
   font-size: clamp(1.5rem, 0.972rem + 2.254vw, 3rem);
-  line-height: 1.2;
+  line-height: var(--space-line-height-small);
 }
 
 .jam-card {
@@ -247,7 +255,7 @@ h2 {
   border-radius: 20px;
   background-color: var(--color-card-background);
   padding: var(--space-small);
-  min-height: 200px;
+  min-block-size: 200px;
 }
 
 .jam-card img {
@@ -260,7 +268,8 @@ h2 {
   object-fit: cover;
 }
 
-.jam-card h2 {
+.jam-card h2,
+.jam-card h3 {
   grid-row: 1;
   grid-column: 2;
   margin: 0;
@@ -286,7 +295,7 @@ h2 {
   background-color: var(--color-primary-accent);
   padding: var(--space-extra-small) var(--space-small);
   font-weight: bold;
-  line-height: 1.2;
+  line-height: var(--space-line-height-small);
 }
 
 footer {
@@ -307,7 +316,7 @@ footer {
   color: var(--color-light-text);
   font-weight: bold;
   font-size: clamp(1rem, 0.736rem + 1.127vw, 1.75rem);
-  line-height: 1.2;
+  line-height: var(--space-line-height-small);
   text-decoration: none;
 }
 
@@ -317,7 +326,7 @@ footer p {
   color: var(--color-light-text);
   font-weight: bold;
   font-size: clamp(1rem, 0.736rem + 1.127vw, 1.75rem);
-  line-height: 1.2;
+  line-height: var(--space-line-height-small);
 }
 
 button:active {
@@ -336,13 +345,6 @@ textarea {
   flex-direction: column;
   margin-inline: auto;
   margin-block: 0;
-}
-
-#card-1 li,
-#card-2 p {
-  font-size: clamp(1rem, 0.824rem + 0.751vw, 1.5rem);
-  line-height: 1.5;
-  font-family: "Inter", sans-serif;
 }
 
 #card-1,
@@ -369,7 +371,6 @@ textarea {
   margin-inline: auto;
   inline-size: min(100%, clamp(18rem, 70vw, 48rem));
 }
-
 
 #card-2 {
   margin-inline: 0;
@@ -409,8 +410,7 @@ textarea {
   border-radius: 20px;
   background-color: var(--color-third-accent);
   color: var(--color-light-text);
-  font-size: clamp(1rem, 0.824rem + 0.751vw, 1.5rem);
-  line-height: 1.2;
+  line-height: var(--space-line-height-small);
 }
 
 #card-2 button {
@@ -429,22 +429,22 @@ textarea {
   gap: 0;
   inset-block-start: 0;
   padding: 0;
-  min-height: 0;
+  min-block-size: 0;
 }
 
 #jams-page img {
- display: none;
+  display: none;
 }
 
 #jams-page h1 {
   display: block;
   margin: 0;
-  border-radius: 0px;
+  border-radius: 0;
   background-color: var(--color-second-accent);
   padding: var(--space-small);
   inline-size: 100%;
   font-size: clamp(1.5rem, 0.972rem + 2.254vw, 3rem);
-  line-height: 1.2;
+  line-height: var(--space-line-height-small);
   text-align: center;
 }
 
@@ -494,7 +494,9 @@ textarea {
 .profile-label {
   font-weight: bold;
   font-size: clamp(1.25rem, 0.898rem + 1.502vw, 2.25rem);
-  line-height: 1.2;
+  line-height: var(--space-line-height-small);
+  display: flex;
+  justify-content: space-between;
 }
 
 .profile-input {
@@ -524,7 +526,7 @@ textarea {
 
 #friends h2,
 #my-music h2,
-#distance h2 {
+#create-jam h2 {
   text-align: center;
 }
 
@@ -539,7 +541,7 @@ textarea {
 }
 
 .my-song {
-  justify-items: center;
+  text-align: center;
 }
 
 .my-song img {
@@ -567,7 +569,7 @@ textarea {
 
 #upload span {
   font-size: clamp(1rem, 0.824rem + 0.7512vw, 1.5rem);
-  line-height: 1.2;
+  line-height: var(--space-line-height-small);
   text-align: center;
   white-space: nowrap;
 }
@@ -601,17 +603,12 @@ textarea {
   #hamburger {
     display: none;
   }
-  /*************** Home 768px ***************/
-  .btn-big, 
-  summary {
-    border-radius: 25px;
-  }
 }
 
 /*************** 1024px ***************/
 @media (min-width: 1024px) {
   .hero {
-    min-height: 40vh;
+    min-block-size: 40vh;
   }
 
   footer {
@@ -646,14 +643,13 @@ textarea {
     flex: 1;
     flex-direction: column;
     align-items: center;
-    min-height: 21rem;
+    min-block-size: 25rem;
     margin-block: 0;
-    padding: var(--space-small);
   }
 
-#card-2 {
-  align-self: flex-start;
-}
+  #card-2 {
+    align-self: flex-start;
+  }
 
   #list-wrapper {
     display: flex;
@@ -661,7 +657,6 @@ textarea {
     flex: 1;
     inline-size: 100%;
     justify-content: center;
-    inline-size: 100%;
   }
 
   #card-1 ol {
@@ -690,7 +685,7 @@ textarea {
   #jams-page {
     position: relative;
     padding-block-start: var(--space-medium);
-    min-height: 40vh;
+    min-block-size: 40vh;
   }
 
   #jams-page img {
@@ -735,7 +730,6 @@ textarea {
     background-color: var(--color-primary-accent);
     padding: var(--space-extra-small);
     font-size: clamp(1rem, 0.824rem + 0.7512vw, 1.5rem);
-    font-family: "Inter", sans-serif;
   }
 
   .jam-cards {
@@ -757,11 +751,14 @@ textarea {
   /*************** Profile ***************/
   #info {
     display: grid;
-    grid-template-rows: repeat(4, auto);
+    grid-template-rows: repeat(3, auto);
     grid-template-columns: 1fr minmax(0, 20rem) 1fr;
     column-gap: var(--space-big);
     align-items: center;
     reading-flow: grid-rows;
+    background-color: var(--color-info-background);
+    border-radius: 0 0 20px 20px;
+    padding: var(--space-small);
   }
 
   #info h1 {
@@ -783,13 +780,13 @@ textarea {
     flex: 1;
   }
 
-  #distance {
-    max-width: 65%;
+  #create-jam {
+    max-inline-size: 65%;
     margin-block-start: var(--space-big);
     margin-inline: auto;
   }
 
-  #distance li {
+  #create-jam li {
     margin-block: var(--space-extra-small);
   }
 
@@ -812,11 +809,5 @@ textarea {
     grid-row: 2;
     grid-column: 1 / -1;
     padding-inline: 6rem;
-  }
-
-  #info {
-    background-color: var(--color-info-background);
-    border-radius: 0 0 20px 20px;
-    padding: var(--space-small);
   }
 }
