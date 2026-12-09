@@ -6,11 +6,11 @@
   --color-primary-accent: #e0a458;
   --color-primary-accent-dark: #c48a35;
   --color-light-text: #fff;
-  --color-dark-text: #000000;
+  --color-dark-text: #000;
   --color-card-background: #ffffff;
   --color-step-background: #e3ecee;
   --color-second-accent: #2f4650;
-  --color-third-accent: #000000;
+  --color-third-accent: #000;
   --color-info-background: #e6eef0;
   --color-dropdown-menu: #c3ccd0;
   --space-small: 1rem;
@@ -247,8 +247,8 @@ h2 {
 
 .jam-card {
   display: grid;
-  grid-template-rows: auto 1fr;
-  grid-template-columns: auto 1fr auto;
+  grid-template-rows: auto 1fr auto;
+  grid-template-columns:auto 1fr;
   column-gap: var(--space-small);
   row-gap: 0.25rem;
   margin: var(--space-small) auto;
@@ -259,13 +259,18 @@ h2 {
 }
 
 .jam-card img {
-  grid-row: 1 / 3;
-  grid-column: 1;
+  /* grid-row: 1 / 3;
+  grid-column: 1; */
   border: solid 2px var(--color-third-accent);
   border-radius: 20px;
   aspect-ratio: 1;
   inline-size: clamp(4.5rem, 20vw, 7rem);
   object-fit: cover;
+}
+
+.jam-img-wrapper {
+  grid-row: 1 / 3;
+  grid-column: 1;
 }
 
 .jam-card h2,
@@ -282,6 +287,7 @@ h2 {
 
 .jam-card-btns {
   display: flex;
+  flex-wrap: wrap;
   grid-row: 3;
   grid-column: 1 / -1;
   justify-content: center;
@@ -296,6 +302,7 @@ h2 {
   padding: var(--space-extra-small) var(--space-small);
   font-weight: bold;
   line-height: var(--space-line-height-small);
+  color: var(--color-dark-text);
 }
 
 footer {
@@ -451,11 +458,17 @@ textarea {
 .search-menu {
   inset-block-start: 4.5rem;
   display: flex;
+  flex-wrap: wrap;
   position: sticky;
   justify-content: center;
   gap: var(--space-small);
   background-color: var(--color-second-accent);
   padding-block-end: var(--space-extra-small);
+}
+
+#filter-drop,
+.filter-btns {
+  color: var(--color-dark-text);
 }
 
 .filter-btns {
@@ -734,14 +747,15 @@ textarea {
 
   .jam-cards {
     display: grid;
-    grid-auto-rows: 1fr;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-auto-rows: auto;
+    grid-template-columns: repeat(2, 1fr);
     gap: var(--space-big);
     margin-block: var(--space-small);
   }
 
   .jam-card {
     margin: 0;
+    /* grid-template-columns: auto auto; */
   }
 
   .jam-card button {
